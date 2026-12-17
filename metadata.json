@@ -1,0 +1,8 @@
+{
+  "name": "Remix Flash-Lite Browser",
+  "description": "Imagine any website, generated in real-time by Gemini 3.1 Flash-Lite with expandable tab history",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

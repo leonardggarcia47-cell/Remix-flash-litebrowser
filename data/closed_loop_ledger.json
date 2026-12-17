@@ -1,0 +1,205 @@
+{
+  "system": "INSTITUTIONAL_CLOSED_LOOP_BANKING_MESH",
+  "version": "2026.09.02",
+  "zeroOutsideInfrastructure": true,
+  "lastUpdated": "2026-09-03T19:02:25.984Z",
+  "nodes": [
+    {
+      "id": "node_core_01",
+      "name": "Primary Institutional CCP & Clearing Validator",
+      "role": "clearing_house",
+      "endpoint": "ipc://closed-loop/core-clearing",
+      "status": "ONLINE",
+      "ipAddress": "127.0.0.1:9001 (Local Container Mesh)",
+      "uptimePercent": 99.999,
+      "blockHeight": 1420,
+      "latencyMs": 0.8,
+      "lastHeartbeat": "2026-09-03T19:02:25.984Z",
+      "consensusWeight": 40
+    },
+    {
+      "id": "node_ucc_02",
+      "name": "UCC Article 12 Electronic Control Notary",
+      "role": "ucc_notary",
+      "endpoint": "ipc://closed-loop/ucc-cer-notary",
+      "status": "ONLINE",
+      "ipAddress": "127.0.0.1:9002 (Local Container Mesh)",
+      "uptimePercent": 100,
+      "blockHeight": 1420,
+      "latencyMs": 1.2,
+      "lastHeartbeat": "2026-09-03T19:02:25.984Z",
+      "consensusWeight": 25
+    },
+    {
+      "id": "node_liq_03",
+      "name": "Autonomous Reserve & Liquidity Engine",
+      "role": "liquidity_pool",
+      "endpoint": "ipc://closed-loop/reserve-liquidity",
+      "status": "ONLINE",
+      "ipAddress": "127.0.0.1:9003 (Local Container Mesh)",
+      "uptimePercent": 99.98,
+      "blockHeight": 1420,
+      "latencyMs": 0.5,
+      "lastHeartbeat": "2026-09-03T19:02:25.984Z",
+      "consensusWeight": 20
+    },
+    {
+      "id": "node_term_04",
+      "name": "Private Client Institutional Terminal Node",
+      "role": "merchant_terminal",
+      "endpoint": "ipc://closed-loop/client-terminal",
+      "status": "ONLINE",
+      "ipAddress": "127.0.0.1:9004 (Local Container Mesh)",
+      "uptimePercent": 100,
+      "blockHeight": 1420,
+      "latencyMs": 0.3,
+      "lastHeartbeat": "2026-09-03T19:02:25.984Z",
+      "consensusWeight": 15
+    }
+  ],
+  "accounts": [
+    {
+      "id": "sov_acc_01",
+      "accountNumber": "INST-9941-0001-ALPHA",
+      "name": "Institutional Treasury Master Operating Vault",
+      "ownerEntity": "Garcia Garcia Law & Omni Juris Trust",
+      "type": "institutional_checking",
+      "balance": 2450000,
+      "currency": "INST-USD",
+      "uccControlKey": "0x4f8a92b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9",
+      "status": "ACTIVE",
+      "createdDate": "2026-01-01",
+      "yieldApy": 6.25,
+      "totalTransactedVolume": 18500000,
+      "collateralBackingType": "TREASURY_ASSETS"
+    },
+    {
+      "id": "sov_acc_02",
+      "accountNumber": "INST-9941-0002-BETA",
+      "name": "Autonomous Escrow & Smart Custody Reserve",
+      "ownerEntity": "Closed-Loop Multi-Party Clearing Facility",
+      "type": "escrow_custody",
+      "balance": 850000,
+      "currency": "INST-USD",
+      "uccControlKey": "0x1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9012",
+      "status": "ACTIVE",
+      "createdDate": "2026-02-15",
+      "yieldApy": 4.5,
+      "totalTransactedVolume": 4200000,
+      "collateralBackingType": "LIQUID_CASH"
+    },
+    {
+      "id": "sov_acc_03",
+      "accountNumber": "INST-9941-0003-GAMMA",
+      "name": "IP Collateral & Patent Backed Liquidity Vault",
+      "ownerEntity": "Nexus AI & Quantum Architecture Trust",
+      "type": "capital_asset",
+      "balance": 5000000,
+      "currency": "NEXUS-RESERVE",
+      "uccControlKey": "0x99887766554433221100aabbccddeeff00112233",
+      "status": "ACTIVE",
+      "createdDate": "2026-03-10",
+      "yieldApy": 8.8,
+      "totalTransactedVolume": 12000000,
+      "collateralBackingType": "IP_PATENTS"
+    },
+    {
+      "id": "sov_acc_04",
+      "accountNumber": "INST-9941-0004-DELTA",
+      "name": "Direct Settlement Liquidity Pool",
+      "ownerEntity": "First Reserve Institutional Mesh Entity",
+      "type": "liquidity_settlement",
+      "balance": 1200000,
+      "currency": "INST-USD",
+      "uccControlKey": "0x554433221100ffeeddccbbaa9988776655443322",
+      "status": "ACTIVE",
+      "createdDate": "2026-04-01",
+      "yieldApy": 5.5,
+      "totalTransactedVolume": 9800000,
+      "collateralBackingType": "GOLD_BACKED"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "sov_tx_genesis_00",
+      "blockNumber": 1,
+      "txHash": "0xf0e31f8bdd514c39ef818c599a7cadbdebac54595c62b11fd6ec2378b9843012",
+      "timestamp": 1787857345984,
+      "date": "2026-08-27",
+      "fromAccount": "0x0000000000000000000000000000000000000000",
+      "fromAccountName": "INSTITUTIONAL_GENESIS_MINTER",
+      "toAccount": "sov_acc_01",
+      "toAccountName": "Institutional Treasury Master Operating Vault",
+      "amount": 9500000,
+      "currency": "INST-USD",
+      "fee": 0,
+      "settlementType": "RESERVE_MINT",
+      "uccControlToken": "CER-GENESIS-PoCS-2026",
+      "signature": "0xc3cb45111cc5f6a4091b43fe2fcdded909727e36bfd34dd210d80f6229f3a0e7",
+      "status": "FINALIZED_IRREVOCABLE",
+      "memo": "Genesis Capital & Collateral Inception for Closed-Loop Mesh",
+      "metadata": {
+        "fullReserveRatio": 1.5,
+        "proofOfCustody": "INTERNAL_PHYSICAL_VAULT"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "blockNumber": 1,
+      "blockHash": "0x0000845340848f8e1d5478f031fbf079b8195f69b6bc698a52ddacd201ce54c2",
+      "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "merkleRoot": "0xde995ed48d391f2d8ece8f8cb9fdd15fdf808fb8e9d05ad3b355086fa10e7f13",
+      "stateRoot": "0x8fd44e37898ab7e7c95964dc51812e088e483de8b30e2608923e342aa51134a0",
+      "timestamp": 1787857345984,
+      "isoDate": "2026-08-27T19:02:25.984Z",
+      "transactionsCount": 1,
+      "transactions": [
+        {
+          "id": "sov_tx_genesis_00",
+          "blockNumber": 1,
+          "txHash": "0xf0e31f8bdd514c39ef818c599a7cadbdebac54595c62b11fd6ec2378b9843012",
+          "timestamp": 1787857345984,
+          "date": "2026-08-27",
+          "fromAccount": "0x0000000000000000000000000000000000000000",
+          "fromAccountName": "INSTITUTIONAL_GENESIS_MINTER",
+          "toAccount": "sov_acc_01",
+          "toAccountName": "Institutional Treasury Master Operating Vault",
+          "amount": 9500000,
+          "currency": "INST-USD",
+          "fee": 0,
+          "settlementType": "RESERVE_MINT",
+          "uccControlToken": "CER-GENESIS-PoCS-2026",
+          "signature": "0xc3cb45111cc5f6a4091b43fe2fcdded909727e36bfd34dd210d80f6229f3a0e7",
+          "status": "FINALIZED_IRREVOCABLE",
+          "memo": "Genesis Capital & Collateral Inception for Closed-Loop Mesh",
+          "metadata": {
+            "fullReserveRatio": 1.5,
+            "proofOfCustody": "INTERNAL_PHYSICAL_VAULT"
+          }
+        }
+      ],
+      "validatorSignature": "0x7b5e3240c7b433f4d29bc364600161e8400c04e53dc7e86bad75d9e17578e436",
+      "gasUsed": 21000,
+      "sizeBytes": 1024
+    }
+  ],
+  "escrows": [],
+  "reserveMetrics": {
+    "totalInstitutionalSupply": 9500000,
+    "totalCollateralLockedUsd": 14250000,
+    "collateralizationRatio": 150,
+    "circulatingInstUsd": 4500000,
+    "reserveAssetsBreakdown": {
+      "intellectualPropertyUsd": 6500000,
+      "cashEquivalentsUsd": 3750000,
+      "tokenizedTreasuryUsd": 2500000,
+      "goldCollateralUsd": 1500000
+    },
+    "totalInternalVolume24h": 3450000,
+    "totalTransactions24h": 184,
+    "averageSettlementTimeMs": 1.4,
+    "outsideDependencyScore": 0,
+    "networkHealth": "OPTIMAL_INSTITUTIONAL"
+  }
+}
